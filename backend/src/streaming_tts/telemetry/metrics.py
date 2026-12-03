@@ -18,7 +18,8 @@ class RequestMetrics:
         self.chunks_sent += 1
 
     def complete(self) -> None:
-        self.completed_at = perf_counter()
+        if self.completed_at is None:
+            self.completed_at = perf_counter()
 
     @property
     def ttfa_ms(self) -> float | None:
